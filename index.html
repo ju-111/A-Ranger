@@ -104,6 +104,7 @@ label.chk { display: inline-flex; align-items: center; gap: 8px; cursor: pointer
 input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--tape); margin: 0; }
 @media (pointer: coarse) {
   .btn, .field, .seg button { min-height: 44px; }
+  details.more > summary, details.panel > summary { min-height: 44px; }
   .btn.icon, .btn.icon.sm { width: 44px; }
   .btn.sm { min-height: 44px; }
   label.chk { min-height: 44px; }
@@ -135,7 +136,7 @@ details.panel[open] > summary { margin-bottom: 14px; }
 .spin { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--tape); border-radius: 50%; animation: sp .8s linear infinite; flex: none; }
 @keyframes sp { to { transform: rotate(360deg); } }
 details.more { margin-top: 12px; }
-details.more > summary { cursor: pointer; color: var(--ink-2); font-size: 14px; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+details.more > summary { cursor: pointer; color: var(--ink-2); font-size: 14px; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 details.more > summary::-webkit-details-marker { display: none; }
 details.more > summary svg { width: 16px; height: 16px; transition: transform .15s; }
 details.more[open] > summary svg { transform: rotate(90deg); }
@@ -146,6 +147,16 @@ details.more li { margin-bottom: 6px; }
 .stats { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 2px 0 16px; }
 .stat .k { font-size: 11.5px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
 .stat .v { font-size: 19px; font-weight: 650; }
+.genre-pick { margin-bottom: 16px; }
+.genre-pick .row { gap: 10px 14px; }
+.genre-pick select { min-width: 220px; }
+.chk-list { display: grid; gap: 4px; margin-top: 8px; }
+.chk-list label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.chk-list label span small { display: block; color: var(--ink-2); font-size: 12.5px; }
+.chk-list input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+.genre-chip { cursor: pointer; background: none; font: inherit; font-size: 12px; min-height: 28px; }
+.genre-chip:hover { border-color: var(--ink-2); color: var(--ink); }
+@media (pointer: coarse) { .genre-chip { min-height: 44px; padding: 0 14px; } }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; margin: 2px 4px 2px 0; white-space: nowrap; }
 .cap { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
 
@@ -159,6 +170,7 @@ details.more li { margin-bottom: 6px; }
 .strip .s { position: absolute; top: 0; bottom: 0; background: var(--tape); color: var(--tape-ink); border: 0; border-radius: 3px; padding: 4px 6px 0; text-align: left; overflow: hidden; font-size: 12.5px; font-weight: 700; line-height: 1.15; white-space: nowrap; cursor: pointer; display: block; transition: filter .15s; }
 .strip .s small { display: block; font-weight: 500; font-size: 11px; opacity: .72; }
 .strip .s.dim { background: var(--tape-dim); }
+.strip .s.dim small { opacity: 1; }
 .strip .s i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
 .strip .s:hover { filter: brightness(1.06); }
 .strip .s[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--shell), 0 0 0 4px var(--tape); z-index: 2; }
@@ -215,6 +227,7 @@ table.tbl .sw { display: inline-flex; align-items: center; gap: 8px; font-weight
 .example-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 650; color: var(--tape-ink); background: var(--tape-dim); border-radius: 4px; padding: 2px 8px; }
 .banner { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: rgba(236, 229, 211, .08); border: 1px solid rgba(236, 229, 211, .22); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; font-size: 14px; color: var(--ink-2); }
 .banner b { color: var(--ink); }
+.banner.err { border-color: rgba(229, 72, 79, .55); background: rgba(229, 72, 79, .1); }
 
 /* deltas */
 .deltas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
@@ -321,6 +334,7 @@ footer { max-width: 1200px; margin: 0 auto; padding: 0 16px 40px; color: var(--i
 .ref-list { display: grid; margin-top: 12px; }
 .ref-row { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
 .rr-top { display: flex; align-items: center; gap: 10px; }
+@media (pointer: fine) { .ref-row .field.num { min-height: 32px; padding: 4px 8px; } }
 .sub-h { font-size: 14px; font-weight: 650; color: var(--ink-2); margin: 18px 0 0; }
 .ref-row b { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 15px; }
 .ref-row .meta { color: var(--ink-3); font-size: 13.5px; }
@@ -387,6 +401,7 @@ details.more.inline { margin-top: 0; }
 .pnav-menu button[aria-current="step"] { background: #31363d; }
 .pnav-menu b { display: block; font-size: 14.5px; }
 .mi-s { display: block; font-size: 12.5px; color: var(--ink-3); }
+.pnav-menu button:hover .mi-s, .pnav-menu button:focus-visible .mi-s, .pnav-menu button[aria-current] .mi-s { color: var(--ink-2); }
 .mi-n { background: #3a4049; color: var(--ink); }
 .mi-n svg { width: 15px; height: 15px; }
 .pnav-menu .done .mi-n { background: var(--cap-green); color: #102017; }
@@ -453,7 +468,11 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
 
   <!-- Step 1: your track -->
   <section class="view" id="v-s1" aria-labelledby="h-s1">
-    <div class="step-head"><h1 id="h-s1">Add your track</h1><p>Pick what you can export. Stems work from every DAW.</p></div>
+    <div class="step-head"><h1 id="h-s1">Add your track</h1><p>Pick your genre, then what you can export. Stems work from every DAW.</p></div>
+    <div class="panel genre-pick">
+      <div class="row"><label for="genre-s1"><b>Genre</b></label><select class="field" id="genre-s1"></select></div>
+      <p class="note" id="genre-s1-note">Sets the tempo range, the section names and which checks run. A/RANGER assumes 4/4.</p>
+    </div>
     <div id="s1-input">
       <div class="choices" role="group" aria-label="What do you have?">
         <button class="choice" data-m="stems" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 8.5l9 4.5 9-4.5L12 4Z"/><path d="m3 12.5 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span><b>Stems</b><span>One file per track or group. Any DAW. Recommended.</span></span></button>
@@ -501,7 +520,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     <div class="panel">
       <h2 id="genre-h">No tracks at hand? Use a genre average</h2>
       <p class="lede" id="genre-src"></p>
-      <div class="row"><label for="genre-sel" class="small muted">Genre</label><select class="field" id="genre-sel"></select></div>
+      <div class="row"><label for="genre-sel" class="small muted">Genre</label><select class="field" id="genre-sel"></select><span class="small muted">Same setting as in step 1</span></div>
       <div id="genre-tl" style="margin-top:14px"></div>
     </div>
   </section>
@@ -525,7 +544,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
           <div class="row" style="margin-top:10px">
             <button class="btn sm" data-src="proj">My track</button>
             <span class="row" style="gap:6px"><button class="btn sm" data-src="ref">Reference</button><select class="field" id="plan-ref-sel" aria-label="Reference to use as target"></select></span>
-            <button class="btn sm" data-src="tpl">Club template</button>
+            <button class="btn sm" data-src="tpl">Genre template</button>
           </div>
           <div class="row" style="margin-top:10px"><label for="plan-bpm" class="small muted">Plan tempo</label><input class="field num" id="plan-bpm" type="number" inputmode="decimal" step="1" min="60" max="200"><span class="small muted">BPM</span></div>
           <p class="note" id="plan-src-note" role="status" style="margin-top:8px"></p>
@@ -552,10 +571,6 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
         <button data-ai="builtin" id="ai-builtin-btn" hidden>Claude (built in)</button>
         <button data-ai="key">Own API key</button>
         <button data-ai="paste">Copy &amp; paste</button>
-      </div>
-      <div class="row">
-        <label for="genre" class="small muted">Genre</label>
-        <input class="field" id="genre" style="flex:1;min-width:180px">
       </div>
       <label for="wish" class="vh">Focus for the AI</label>
       <textarea class="field" id="wish" style="margin-top:10px" placeholder="What should the AI focus on? e.g. “second drop should hit harder” (optional)"></textarea>
@@ -803,6 +818,13 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     };
   }
 
+  // ---------- Genre profile (passed in by the app) ----------
+  // tempo: BPM range the detector searches; vocab: 'club' (Intro/Groove/Build/Breakdown/Drop/Outro) or 'beat' (Intro/Verse/Hook/Bridge/Outro)
+  // len: [min, max] minutes; dj: club mixability wording; what: how the genre is named in texts
+  const DEF_PROF = { tempo: [105, 175], vocab: 'club', len: [4.5, null], dj: true, what: 'a club track' };
+  const prof = p => Object.assign({}, DEF_PROF, p || {});
+  const isHigh = l => /drop|hook|chorus/i.test(l), isLow = l => /break|bridge/i.test(l);
+
   // ---------- Stems (any DAW) ----------
   // Compact per-stem features, computed right after decoding (the audio itself can then be dropped)
   function stemFeatures(name, x0, sr0) {
@@ -815,7 +837,8 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       eH: frameEnergy(biquad(x, sr, 'highpass', 3000), hop)
     };
   }
-  function tempoFromStems(feats) {
+  function tempoFromStems(feats, P) {
+    P = prof(P);
     const fps = feats[0].fps, n = Math.max(...feats.map(f => f.eF.length));
     const F = new Float32Array(n), L = new Float32Array(n);
     for (const f of feats) for (let i = 0; i < f.eF.length; i++) { F[i] += f.eF[i]; L[i] += f.eL[i]; }
@@ -827,7 +850,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       if (i) on[i] = Math.max(0, lg(el) - lg(pl)) + 0.5 * Math.max(0, lg(ef) - lg(pf));
       pf = ef; pl = el;
     }
-    return detectTempo(on, fps / 2, 105, 175).bpm;
+    return detectTempo(on, fps / 2, P.tempo[0], P.tempo[1]).bpm;
   }
   // feats: from stemFeatures – all stems exported from bar 1
   function stemsToGrid(feats, bpm, numerator) {
@@ -877,7 +900,8 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   }
 
   // ---------- Grid analysis (shared by .als and stems) ----------
-  function analyzeGrid(g) {
+  function analyzeGrid(g, P) {
+    P = prof(P);
     const nBars = g.nBars, B = g.numerator;
     const tracks = g.tracks.filter(t => t.cov.some(v => v > 0));
     const catBars = {};
@@ -922,7 +946,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
         }
       }
     }
-    const rawSections = labelSections(segs.map(s => sectionStats(s.start, s.end - s.start, energy, kickBar)));
+    const rawSections = labelSections(segs.map(s => sectionStats(s.start, s.end - s.start, energy, kickBar)), P);
     const sections = mergeSame(rawSections, energy, kickBar);
     for (const s of rawSections.concat(sections)) {
       s.tracks = tracks.filter(t => avg(t.cov, s.start, s.len) >= 0.4).map(t => t.name);
@@ -933,7 +957,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       energy, kickBar, autoBars, catBars, sections, rawSections,
       fills: Array.from(new Set(fills)).sort((x, y) => x - y)
     };
-    a.findings = gridChecks(g, a, tracks);
+    a.findings = gridChecks(g, a, tracks, P);
     return a;
   }
 
@@ -947,13 +971,26 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     }
     return out;
   }
-  function labelSections(secs) {
+  // Energy decides; the kick only breaks close calls (energy between LOW and TIE)
+  function labelSections(secs, P) {
+    P = prof(P);
     if (!secs.length) return secs;
     const emax = Math.max(...secs.map(s => s.energy)) || 1;
-    const n = secs.length;
+    const n = secs.length, LOW = 0.55, TIE = 0.72;
+    const quiet = s => { const rel = s.energy / emax; return rel < LOW || (rel < TIE && s.kick < 0.5); };
+    if (P.vocab === 'beat') {
+      for (let i = 0; i < n; i++) {
+        const s = secs[i], rel = s.energy / emax;
+        if (quiet(s)) s.label = i === 0 ? 'Intro' : i === n - 1 ? 'Outro' : 'Bridge';
+        else if (i === 0 && n > 1 && rel < 0.8) s.label = 'Intro';
+        else if (i === n - 1 && n > 1 && rel < 0.8) s.label = 'Outro';
+        else s.label = rel >= 0.85 ? 'Hook' : 'Verse';
+      }
+      return secs;
+    }
     for (let i = 0; i < n; i++) {
       const s = secs[i], rel = s.energy / emax;
-      if (s.kick < 0.5) s.label = i === 0 ? 'Intro' : i === n - 1 ? 'Outro' : 'Breakdown';
+      if (quiet(s)) s.label = i === 0 ? 'Intro' : i === n - 1 ? 'Outro' : 'Breakdown';
       else if (i === 0 && n > 1) s.label = 'Intro';
       else if (i === n - 1 && n > 1 && rel < 0.85) s.label = 'Outro';
       else if (rel >= 0.8 && i > 0 && (secs[i - 1].label === 'Breakdown' || secs[i - 1].label === 'Build' || secs[i - 1].energy / emax < rel - 0.2)) s.label = 'Drop';
@@ -995,90 +1032,94 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     return { name: best.name, confidence: best.r };
   }
 
-  function gridChecks(g, a, tracks) {
+  // Every finding has an id, so the app can switch checks on and off per genre
+  function gridChecks(g, a, tracks, P) {
+    P = prof(P);
     const F = [];
-    const B = a.numerator, bpm = a.tempo;
-    const T = bar => fmtTime(bar * B * 60 / bpm);
     const tb = b => 'bar ' + (b + 1);
     const secs = a.sections;
     const auto = g.hasAutomation;
 
-    lengthCheck(F, a.nBars, a.seconds);
+    lengthCheck(F, a.nBars, a.seconds, P);
 
     for (const s of a.rawSections) {
       if (s.len < 16) continue;
       let autoCount = 0; for (let b = s.start; b < s.start + s.len; b++) autoCount += a.autoBars[b];
       const fillIn = a.fills.filter(f => f > s.start && f < s.start + s.len).length;
       if (autoCount < 2 && fillIn === 0)
-        F.push({ level: s.len >= 24 ? 'warn' : 'info', title: `${s.len} bars without change`, detail: `Bars ${s.start + 1}–${s.start + s.len} (${s.label}): the same elements play throughout${auto ? ', no automation' : ''}, no fill. Every 8–16 bars something should enter, drop out or move (filter, hat pattern, fill, percussion).${auto ? '' : ' Automation can’t be seen in stems, so ignore this if you’re already moving filters here.'}`, bars: [s.start, s.start + s.len] });
+        F.push({ id: 'nochange', level: s.len >= 24 ? 'warn' : 'info', title: `${s.len} bars without change`, detail: `Bars ${s.start + 1}–${s.start + s.len} (${s.label}): the same elements play throughout${auto ? ', no automation' : ''}, no fill. Every 8–16 bars something should enter, drop out or move (filter, hat pattern, fill, percussion).${auto ? '' : ' Automation can’t be seen in stems, so ignore this if you’re already moving filters here.'}`, bars: [s.start, s.start + s.len] });
     }
 
-    breakdownCheck(F, secs);
+    breakdownCheck(F, secs, P);
     introOutroCheck(F, a.kickBar, a.nBars);
 
     if (auto) {
       const autoTotal = a.autoBars.reduce((x, y) => x + y, 0);
       const autoTracks = tracks.filter(t => t.auto).map(t => t.name);
-      if (autoTotal < a.nBars * 0.15) F.push({ level: 'warn', title: 'Very little automation', detail: `A parameter only moves in ${autoTotal} of ${a.nBars} bars${autoTracks.length ? ' (' + autoTracks.join(', ') + ')' : ''}. Filter sweeps, reverb sends, pitch risers and volume rides are the main tension tools in club music.`, bars: null });
+      if (autoTotal < a.nBars * 0.15) F.push({ id: 'automation', level: 'warn', title: 'Very little automation', detail: `A parameter only moves in ${autoTotal} of ${a.nBars} bars${autoTracks.length ? ' (' + autoTracks.join(', ') + ')' : ''}. Filter sweeps, reverb sends, pitch risers and volume rides are the main tools for building tension.`, bars: null });
     }
 
     const fxActive = a.catBars.fx.some(v => v > 0);
-    if (!fxActive) F.push({ level: 'warn', title: 'No FX or transitions', detail: g.extra.emptyFx.length ? `There’s an FX track (${g.extra.emptyFx.join(', ')}), but it’s empty. Risers, downlifters, impacts and reverse crashes mark section changes.` : 'No risers, impacts or sweeps found (by track name). They mark section changes and build tension.', bars: null });
+    if (!fxActive) F.push({ id: 'fx', level: 'warn', title: 'No FX or transitions', detail: g.extra.emptyFx.length ? `There’s an FX track (${g.extra.emptyFx.join(', ')}), but it’s empty. Risers, downlifters, impacts and reverse crashes mark section changes.` : 'No risers, impacts or sweeps found (by track name). They mark section changes and build tension.', bars: null });
 
     for (let i = 1; i < secs.length; i++) {
       const s = secs[i];
-      if (s.label !== 'Drop') continue;
-      const pre = s.start;
+      if (!isHigh(s.label) || isHigh(secs[i - 1].label)) continue;
+      const pre = s.start, name = s.label;
       let gap = false;
-      for (let b = Math.max(0, pre - 2); b < pre; b++) if (a.kickBar[b] < 1 && secs[i - 1].label !== 'Breakdown') gap = true;
+      for (let b = Math.max(0, pre - 2); b < pre; b++) if (a.kickBar[b] < 1 && !isLow(secs[i - 1].label)) gap = true;
       const autoPre = a.autoBars.slice(Math.max(0, pre - 8), pre).reduce((x, y) => x + y, 0);
       const fillPre = a.fills.some(f => f >= pre - 4 && f <= pre);
       const fxPre = a.catBars.fx.slice(Math.max(0, pre - 8), pre).some(v => v > 0);
-      if (!autoPre && !fillPre && !gap && !fxPre) F.push({ level: 'warn', title: `Drop at ${tb(pre)} has no run-up`, detail: `Nothing happens in the 8 bars before it: no ${auto ? 'automation, ' : ''}fill, gap or FX. Classic: 4–8 bars of snare roll or riser, a filter opening, and 1–2 beats of silence right before the drop.`, bars: [Math.max(0, pre - 8), pre] });
-      else F.push({ level: 'good', title: `Drop at ${tb(pre)} has a run-up`, detail: [autoPre ? 'automation' : '', fillPre ? 'fill' : '', gap ? 'gap' : '', fxPre ? 'FX' : ''].filter(Boolean).join(', ') + ' before the drop.', bars: [Math.max(0, pre - 8), pre] });
+      if (!autoPre && !fillPre && !gap && !fxPre) F.push({ id: 'runup', level: 'warn', title: `${name} at ${tb(pre)} has no run-up`, detail: `Nothing happens in the 8 bars before it: no ${auto ? 'automation, ' : ''}fill, gap or FX. Classic: 4–8 bars of snare roll or riser, a filter opening, and 1–2 beats of silence right before the ${name.toLowerCase()}.`, bars: [Math.max(0, pre - 8), pre] });
+      else F.push({ id: 'runup', level: 'good', title: `${name} at ${tb(pre)} has a run-up`, detail: [autoPre ? 'automation' : '', fillPre ? 'fill' : '', gap ? 'gap' : '', fxPre ? 'FX' : ''].filter(Boolean).join(', ') + ' before it.', bars: [Math.max(0, pre - 8), pre] });
     }
-    const drops = secs.filter(s => s.label === 'Drop');
-    if (drops.length >= 2) {
-      const a1 = new Set(drops[0].tracks), last = drops[drops.length - 1], a2 = new Set(last.tracks);
-      if (a1.size === a2.size && [...a1].every(x => a2.has(x))) F.push({ level: 'info', title: 'Second drop = first drop', detail: 'Both drops use exactly the same elements. The second drop should step up: a new element, a bassline/hook variation or one more layer.', bars: [last.start, last.start + last.len] });
+    const highs = secs.filter(s => isHigh(s.label));
+    if (highs.length >= 2) {
+      const a1 = new Set(highs[0].tracks), last = highs[highs.length - 1], a2 = new Set(last.tracks), w = highs[0].label.toLowerCase();
+      if (a1.size === a2.size && [...a1].every(x => a2.has(x))) F.push({ id: 'samehigh', level: 'info', title: `Last ${w} = first ${w}`, detail: `Both use exactly the same elements. The later one should step up: a new element, a bassline or hook variation, or one more layer.`, bars: [last.start, last.start + last.len] });
     }
 
-    for (const r of g.extra.repeats) F.push({ level: 'info', title: `“${r.name}” repeats the same pattern`, detail: `${r.clips} clips, ${r.bars} bars, identical content. A variation (different inversion, rhythm change, last phrase before a change played differently) keeps the ear interested.`, bars: null });
+    for (const r of g.extra.repeats) F.push({ id: 'repeats', level: 'info', title: `“${r.name}” repeats the same pattern`, detail: `${r.clips} clips, ${r.bars} bars, identical content. A variation (different inversion, rhythm change, last phrase before a change played differently) keeps the ear interested.`, bars: null });
 
     const odd = [];
     for (const t of tracks) {
       const first = t.cov.findIndex(v => v > 0);
       if (first >= 0 && first % 4 !== 0) odd.push(`${t.name} (${tb(first)})`);
     }
-    if (odd.length) F.push({ level: 'info', title: 'Entries off the 4-bar grid', detail: 'These elements don’t come in on a 4/8-bar line: ' + odd.join(', ') + '. Club music thinks in 8-bar phrases. Deliberate exceptions are fine.', bars: null });
+    if (odd.length) F.push({ id: 'entrygrid', level: 'info', title: 'Entries off the 4-bar grid', detail: 'These elements don’t come in on a 4-bar line: ' + odd.join(', ') + '. Electronic music usually thinks in 4- and 8-bar phrases. Deliberate exceptions are fine.', bars: null });
 
-    offGridCheck(F, secs);
+    offGridCheck(F, secs, 0, P);
 
-    if (g.extra.empty.length) F.push({ level: 'info', title: g.source === 'stems' ? 'Silent stems' : 'Empty tracks', detail: g.extra.empty.join(', ') + '. Clean up, or use them on purpose as a slot for a new element.', bars: null });
-    if (g.extra.sessionOnly.length) F.push({ level: 'info', title: 'Ideas only in Session View', detail: 'These tracks only have clips in Session View, not in the arrangement: ' + g.extra.sessionOnly.join(', '), bars: null });
+    if (g.extra.empty.length) F.push({ id: 'empty', level: 'info', title: g.source === 'stems' ? 'Silent stems' : 'Empty tracks', detail: g.extra.empty.join(', ') + '. Clean up, or use them on purpose as a slot for a new element.', bars: null });
+    if (g.extra.sessionOnly.length) F.push({ id: 'session', level: 'info', title: 'Ideas only in Session View', detail: 'These tracks only have clips in Session View, not in the arrangement: ' + g.extra.sessionOnly.join(', '), bars: null });
 
     return sortFindings(F);
   }
   function sortFindings(F) { const o = { warn: 0, info: 1, good: 2 }; return F.sort((x, y) => o[x.level] - o[y.level]); }
-  function lengthCheck(F, nBars, seconds) {
-    if (seconds / 60 < 4.5) F.push({ level: 'warn', title: 'Short for a club track', detail: `${nBars} bars ≈ ${fmtTime(seconds)} min. Club tracks usually run 5–7 min so DJs have room to mix. Usually a longer intro/outro and a second tension arc are missing.`, bars: null });
-    else F.push({ level: 'good', title: 'Length works', detail: `${nBars} bars ≈ ${fmtTime(seconds)} min.`, bars: null });
+  function lengthCheck(F, nBars, seconds, P) {
+    const min = seconds / 60, lo = P.len[0], hi = P.len[1];
+    const range = hi ? `${lo}–${hi} min` : `${lo}+ min`;
+    if (lo && min < lo) F.push({ id: 'length', level: 'warn', title: `Short for ${P.what}`, detail: `${nBars} bars ≈ ${fmtTime(seconds)} min. Typical is ${range}.${P.dj ? ' DJs need room to mix in and out, so usually a longer intro/outro and a second tension arc are missing.' : ''}`, bars: null });
+    else if (hi && min > hi) F.push({ id: 'length', level: 'info', title: `Long for ${P.what}`, detail: `${nBars} bars ≈ ${fmtTime(seconds)} min. Typical is ${range}. Check whether every part earns its length.`, bars: null });
+    else F.push({ id: 'length', level: 'good', title: 'Length works', detail: `${nBars} bars ≈ ${fmtTime(seconds)} min.`, bars: null });
   }
-  function breakdownCheck(F, secs) {
-    const bks = secs.filter(s => s.label === 'Breakdown');
-    if (!bks.length) F.push({ level: 'warn', title: 'No breakdown', detail: 'The kick never drops out for long. Without a breakdown there’s no moment where tension builds before a drop releases it.', bars: null });
-    else F.push({ level: 'good', title: bks.length === 1 ? 'Has a breakdown' : `${bks.length} breakdowns`, detail: bks.map(s => `bars ${s.start + 1}–${s.start + s.len} (${s.len} bars)`).join(', '), bars: null });
+  function breakdownCheck(F, secs, P) {
+    const bks = secs.filter(s => isLow(s.label)), w = P.vocab === 'beat' ? 'bridge' : 'breakdown';
+    if (!bks.length) F.push({ id: 'breakdown', level: 'warn', title: `No ${w}`, detail: `The energy never drops for long. Without a quieter part there’s no moment where tension builds before the next ${P.vocab === 'beat' ? 'hook' : 'drop'} releases it.`, bars: null });
+    else F.push({ id: 'breakdown', level: 'good', title: bks.length === 1 ? `Has a ${w}` : `${bks.length} ${w}s`, detail: bks.map(s => `bars ${s.start + 1}–${s.start + s.len} (${s.len} bars)`).join(', '), bars: null });
   }
   function introOutroCheck(F, kick, nBars) {
     let ik = 0; for (let b = 0; b < Math.min(32, nBars); b++) if (kick[b] >= 0.5) ik++;
-    if (ik < 12) F.push({ level: 'info', title: 'Little kick in the intro', detail: `The kick only plays in ${ik} of the first 32 bars. To mix in, DJs usually want 16–32 bars of clear kick and little melody.`, bars: [0, Math.min(32, nBars)] });
+    if (ik < 12) F.push({ id: 'introkick', level: 'info', title: 'Little kick in the intro', detail: `The kick only plays in ${ik} of the first 32 bars. To mix in, DJs usually want 16–32 bars of clear kick and little melody.`, bars: [0, Math.min(32, nBars)] });
     let ok = 0; for (let b = Math.max(0, nBars - 16); b < nBars; b++) if (kick[b] >= 0.5) ok++;
-    if (ok < 8) F.push({ level: 'info', title: 'Short or kickless outro', detail: `The kick only plays in ${ok} of the last 16 bars. A 16–32 bar outro with kick and stripped-back elements makes the track mixable.`, bars: [Math.max(0, nBars - 16), nBars] });
+    if (ok < 8) F.push({ id: 'outrokick', level: 'info', title: 'Short or kickless outro', detail: `The kick only plays in ${ok} of the last 16 bars. A 16–32 bar outro with kick and stripped-back elements makes the track mixable.`, bars: [Math.max(0, nBars - 16), nBars] });
   }
-  function offGridCheck(F, secs, base) {
+  function offGridCheck(F, secs, base, P) {
     base = base || 0;
     const off = secs.filter((s, i) => i > 0 && (s.start - base) % 4 !== 0);
-    if (off.length) F.push({ level: 'warn', title: 'Sections start off the 8-bar grid', detail: off.map(s => `${s.label} starts at bar ${s.start + 1} (nearest 8-bar lines: ${Math.floor((s.start - base) / 8) * 8 + base + 1} or ${Math.ceil((s.start - base) / 8) * 8 + base + 1})`).join('; ') + '. DJs and dancers expect changes on bar 1, 9, 17, 25 … A change 2 bars off makes a drop feel “early” or “late”.', bars: null });
+    const line = x => x * 4 + base + 1;
+    if (off.length) F.push({ id: 'sectiongrid', level: 'warn', title: 'Sections start off the 4-bar grid', detail: off.map(s => `${s.label} starts at bar ${s.start + 1} (nearest 4-bar lines: ${line(Math.floor((s.start - base) / 4))} or ${line(Math.ceil((s.start - base) / 4))})`).join('; ') + `. Changes usually land on bar 1, 5, 9, 17 … A change 1–2 bars off makes the next part feel “early” or “late”${P && P.dj ? ', and DJs mixing by phrase notice it' : ''}.`, bars: null });
   }
 
   // ---------- Audio analysis ----------
@@ -1169,17 +1210,18 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   }
   const lg = e => Math.log(1 + 1e4 * e);
 
-  function guessTempo(x0, sr0) {
-    const o = onsetEnvelope(x0, sr0);
-    return detectTempo(o.on, o.fps, 105, 175).bpm;
+  function guessTempo(x0, sr0, P) {
+    const o = onsetEnvelope(x0, sr0); P = prof(P);
+    return detectTempo(o.on, o.fps, P.tempo[0], P.tempo[1]).bpm;
   }
 
   function analyzeAudio(x0, sr0, opts) { return analyzeEnvelope(onsetEnvelope(x0, sr0), opts); }
   function analyzeEnvelope(o, opts) {
     opts = opts || {};
+    const P = prof(opts.profile);
     const { fps, eF, eL, eH, onL, on, n } = o;
     const at = (arr, pos) => { const i = Math.floor(pos); if (i < 0 || i + 1 >= arr.length) return 0; const f = pos - i; return arr[i] * (1 - f) + arr[i + 1] * f; };
-    const tempo = detectTempo(on, fps, 105, 175);
+    const tempo = detectTempo(on, fps, P.tempo[0], P.tempo[1]);
     const bpm = opts.bpm || tempo.bpm;
     let phase;
     const per = 60 * fps / bpm;
@@ -1236,7 +1278,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     if (opts.fromStart) m0 = 0;
     const cuts = segmentBars(bars.map(b => [b.rmsN, b.lowN, b.highN, b.kickSmooth]), m0);
     const energyArr = bars.map(b => b.energy), kickArr = bars.map(b => b.kickSmooth);
-    const sections = mergeSame(labelSections(cuts.map((s, i) => sectionStats(s, (i + 1 < cuts.length ? cuts[i + 1] : bars.length) - s, energyArr, kickArr))), energyArr, kickArr);
+    const sections = mergeSame(labelSections(cuts.map((s, i) => sectionStats(s, (i + 1 < cuts.length ? cuts[i + 1] : bars.length) - s, energyArr, kickArr)), P), energyArr, kickArr);
     return {
       bpm: Math.round(bpm * 100) / 100, duration: o.duration,
       firstBarTime: (phase + down * per) / fps, musicStartBar: m0,
@@ -1246,18 +1288,19 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   }
 
   // Your own mixdown: same audio analysis, grid from bar 1 + a reduced set of checks
-  function analyzeMixdown(o, bpm) {
-    const r = analyzeEnvelope(o, { bpm: bpm || null });
+  function analyzeMixdown(o, bpm, P) {
+    P = prof(P);
+    const r = analyzeEnvelope(o, { bpm: bpm || null, profile: P });
     const nBars = r.bars.length;
     const energy = r.bars.map(b => b.energy), kick = r.bars.map(b => b.kick);
     const F = [];
     const seconds = r.duration;
-    lengthCheck(F, nBars, seconds);
-    breakdownCheck(F, r.sections);
+    lengthCheck(F, nBars, seconds, P);
+    breakdownCheck(F, r.sections, P);
     introOutroCheck(F, kick, nBars);
-    for (const s of r.sections) if (s.len >= 32) F.push({ level: 'info', title: `Long ${s.label.toLowerCase()} (${s.len} bars)`, detail: `Bars ${s.start + 1}–${s.start + s.len}. In a mixdown the tool can only see overall energy. Check by ear that something changes at least every 16 bars.`, bars: [s.start, s.start + s.len] });
-    offGridCheck(F, r.sections, r.musicStartBar);
-    F.push({ level: 'info', title: 'Limited check (mixdown only)', detail: 'From a single audio file the tool sees energy and kick, not individual elements. Export stems for the full check (which elements play where, fills, FX, repetition).', bars: null });
+    for (const s of r.sections) if (s.len >= 32) F.push({ id: 'longsection', level: 'info', title: `Long ${s.label.toLowerCase()} (${s.len} bars)`, detail: `Bars ${s.start + 1}–${s.start + s.len}. In a mixdown the tool can only see overall energy. Check by ear that something changes at least every 16 bars.`, bars: [s.start, s.start + s.len] });
+    offGridCheck(F, r.sections, r.musicStartBar, P);
+    F.push({ id: 'mixonly', level: 'info', title: 'Limited check (mixdown only)', detail: 'From a single audio file the tool sees energy and kick, not individual elements. Export stems for the full check (which elements play where, fills, FX, repetition).', bars: null });
     return {
       source: 'mix', label: 'Mixdown', tempo: r.bpm, numerator: 4, nBars, seconds, key: null, firstBarTime: r.firstBarTime,
       energy, kickBar: kick, autoBars: null, catBars: null, sections: r.sections.map(s => Object.assign(s, { tracks: [], cats: [] })),
@@ -1354,10 +1397,10 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   }
 
   // ---------- Average of several references ----------
-  function averageRefs(refs, align) {
+  function averageRefs(refs, align, P) {
     if (!refs.length) return null;
     // optional: line up the first drop of every reference
-    const firstDrop = r => { const d = (r.sections || []).find(x => x.label === 'Drop'); return d ? d.start : null; };
+    const firstDrop = r => { const d = (r.sections || []).find(x => isHigh(x.label)); return d ? d.start : null; };
     let shifts = refs.map(() => 0);
     if (align === 'drop') {
       const ds = refs.map(firstDrop);
@@ -1377,7 +1420,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     }
     const kickOn = kick.map(k => k >= 0.5 ? 1 : 0);
     const cuts = segmentBars(energy.map((e, i) => [e, kickOn[i]]), 0);
-    const sections = mergeSame(labelSections(cuts.map((s, i) => sectionStats(s, (i + 1 < cuts.length ? cuts[i + 1] : N) - s, energy, kickOn))), energy, kickOn);
+    const sections = mergeSame(labelSections(cuts.map((s, i) => sectionStats(s, (i + 1 < cuts.length ? cuts[i + 1] : N) - s, energy, kickOn)), P), energy, kickOn);
     const bpm = Math.round(median(refs.map(r => r.bpm)));
     const meanSpread = spread.reduce((a, b) => a + b, 0) / Math.max(1, spread.length);
     return {
@@ -1425,13 +1468,18 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   const KEY = 'a-ranger-v2';
   let S = {
     refs: [], avgAlign: 'drop', cmpBasis: 'avg', proj: null, projMode: 'stems', plan: [], planBpm: null, planSrc: '', planRef: 'avg',
-    general: [], ideas: null, genre: 'Hard House / Groove', wish: '', view: null, demo: false,
+    general: [], ideas: null, wish: '', view: null, demo: false, checks: {},
     ai: { mode: null, model: 'claude-sonnet-5-5', remember: false, key: '' }
   };
   try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); S = Object.assign(S, o, { ai: Object.assign(S.ai, o.ai || {}) }); } } catch (e) { }
   let apiKey = S.ai.remember ? (S.ai.key || '') : '';
   let saveT = null;
-  function persist() { try { S.ai.key = S.ai.remember ? apiKey : ''; localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  let saveFailed = false;
+  function persist() {
+    let ok = true;
+    try { S.ai.key = S.ai.remember ? apiKey : ''; localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { ok = false; }
+    if (ok !== !saveFailed) { saveFailed = !ok; if (typeof renderBanner === 'function') renderBanner(); }
+  }
   function save() { clearTimeout(saveT); saveT = setTimeout(persist, 250); }
   window.addEventListener('pagehide', persist);
 
@@ -1586,8 +1634,8 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       const k = kindOf(s.label), dot = KIND_DOT[k];
       const w = `calc(${pct(s.len)} - 2px)`;
       const name = `${s.label}, bars ${s.start + 1} to ${s.start + s.len}`;
-      if (opts.ghost) return opts.jump ? `<button type="button" class="s" data-gi="${i}" style="left:${pct(s.start)};width:${w}" aria-label="Jump to reference ${esc(name)}">${esc(s.label)}</button>` : `<span class="s" style="left:${pct(s.start)};width:${w}">${esc(s.label)}</span>`;
-      return `<button type="button" class="s${KIND_DIM[k] ? ' dim' : ''}" data-si="${i}" style="left:${pct(s.start)};width:${w};--i:${i}" aria-label="${esc(name)}" aria-pressed="false" title="${esc(name)}">${dot ? `<i style="background:${dot}"></i>` : ''}${esc(s.label)}<small>${s.start + 1}</small></button>`;
+      if (opts.ghost) return opts.jump ? `<button type="button" class="s" data-gi="${i}" style="left:${pct(s.start)};width:${w}" title="Reference ${esc(name)}">${esc(s.label)}<span class="vh"> in the reference, bars ${s.start + 1} to ${s.start + s.len}</span></button>` : `<span class="s" style="left:${pct(s.start)};width:${w}">${esc(s.label)}</span>`;
+      return `<button type="button" class="s${KIND_DIM[k] ? ' dim' : ''}" data-si="${i}" style="left:${pct(s.start)};width:${w};--i:${i}" aria-pressed="false" title="${esc(name)}">${dot ? `<i aria-hidden="true" style="background:${dot}"></i>` : ''}${esc(s.label)}<small>${s.start + 1}</small><span class="vh">, bars ${s.start + 1} to ${s.start + s.len}</span></button>`;
     }).join('') + '</div>';
   }
   function energyPath(energy, top, h) {
@@ -1630,7 +1678,8 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     const au = new Audio(); au.preload = 'auto';
     let cur = null, raf = 0; const views = new Set();
     const ready = fn => { if (au.readyState >= 1) fn(); else au.addEventListener('loadedmetadata', fn, { once: true }); };
-    function load(id) { if (cur === id) return true; const s = AUDIO[id]; if (!s) return false; au.src = s.url; cur = id; return true; }
+    let curUrl = null;
+    function load(id) { const s = AUDIO[id]; if (!s) return false; if (cur === id && curUrl === s.url) return true; au.src = s.url; cur = id; curUrl = s.url; return true; }
     function bar() { const s = AUDIO[cur]; return s ? (au.currentTime - s.off) / s.spb : 0; }
     function update() { views.forEach(v => { if (!v.el.isConnected) { views.delete(v); return; } v.update(); }); }
     function loop() { update(); if (!au.paused) raf = requestAnimationFrame(loop); }
@@ -1658,11 +1707,12 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   function timeline(el, o) {
     const maxBars = o.maxBars || o.nBars;
     const srcs = (o.play || []).filter(s => AUDIO[s.id]);
+    const ghostSrc = o.ghostSrc && AUDIO[o.ghostSrc] ? o.ghostSrc : null;
     el.innerHTML = `<div class="tl${o.lanes ? ' lanes-on' : ''}">
       ${o.title ? `<div class="ttl"><span><b>${esc(o.title)}</b>${o.sub ? ' · ' + esc(o.sub) : ''}</span><span>${o.nBars} bars</span></div>` : ''}
       ${srcs.length ? playerHTML(srcs) : ''}
       <div class="body">
-        ${o.ghost ? stripHTML(o.ghost.sections, maxBars, { ghost: true, jump: srcs.length > 0, label: 'Reference sections' }) : ''}
+        ${o.ghost ? stripHTML(o.ghost.sections, maxBars, { ghost: true, jump: !!ghostSrc, label: 'Reference sections' }) : ''}
         ${stripHTML(o.sections, maxBars, { lay: o.lay, label: (o.title || 'Arrangement') + ' sections' })}
         ${wellSVG(o, maxBars)}
         ${o.lanes ? lanesHTML(o.lanes, maxBars) : ''}
@@ -1690,7 +1740,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     }));
     if (srcs.length) {
       el.querySelectorAll('.strip.ghost .s[data-gi]').forEach(btn => btn.addEventListener('click', () => {
-        const s = o.ghost.sections[+btn.dataset.gi]; Player.seek(activeSrc(), s.start); api.highlight(s.start, s.start + s.len);
+        const s = o.ghost.sections[+btn.dataset.gi]; const was = Player.playing(); Player.seek(ghostSrc, s.start); if (was && Player.src() === ghostSrc && !Player.playing()) Player.play(ghostSrc, null); api.highlight(s.start, s.start + s.len);
       }));
       const ph = el.querySelector('.ph'), tl = el.querySelector('.pl-t');
       el.querySelectorAll('.pl-b').forEach(b => b.addEventListener('click', () => {
@@ -1749,7 +1799,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
         const pcm = await decodeAudio(f);
         const o = C.onsetEnvelope(pcm.x, pcm.sr), id = uid();
         envCache[id] = o; refFiles[id] = f;
-        const r = refFromAnalysis(id, baseName(f), C.analyzeEnvelope(o));
+        const r = refFromAnalysis(id, baseName(f), C.analyzeEnvelope(o, { profile: profile() }));
         r.snd = C.audioMetrics(pcm.L, pcm.R, pcm.sr, { bpm: r.bpm, firstBarTime: r.firstBarTime, nBars: r.nBars });
         setAudio('ref:' + id, URL.createObjectURL(f), r.firstBarTime, 240 / r.bpm, r.file);
         S.refs.push(r);
@@ -1767,7 +1817,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   function avgInputs() { const inc = includedRefs().slice(); if (S.mergeGenre && inc.length) inc.push(genreRef(S.genreId)); return inc; }
   function avgRef() {
     const inc = avgInputs(); if (inc.length < 2) return null;
-    const A = C.averageRefs(inc, S.avgAlign);
+    const A = C.averageRefs(inc, S.avgAlign, profile());
     const own = includedRefs().length;
     A.file = S.mergeGenre && own ? `Average of ${plural(own, 'track')} + ${genreById(S.genreId).name}` : `Average of ${own}`;
     A.withGenre = !!(S.mergeGenre && own);
@@ -1775,38 +1825,65 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   }
   // Genre averages. Typical structures from common club-arrangement conventions (see GENRE_SOURCE).
   const GENRE_SOURCE = 'Typical structure based on common arrangement conventions for this genre (block lengths, intro and outro), not measured from real tracks.';
+  // t: tempo range the detector searches (under one octave, so double/half can't both fit)
+  // v: section names ('club' or 'beat'), len: typical length in minutes, dj: made to be mixed by DJs
+  const CLUB = { v: 'club', len: [4.5, null], dj: true };
   const GENRES = [
     // club
-    { id: 'hardhouse', group: 'Club', name: 'Hard House', bpm: 148, s: [['Intro', 32], ['Groove', 16], ['Breakdown', 32], ['Build', 8], ['Drop', 32], ['Groove', 16], ['Breakdown', 16], ['Build', 8], ['Drop', 32], ['Outro', 32]] },
-    { id: 'techno', group: 'Club', name: 'Techno', bpm: 132, s: [['Intro', 32], ['Groove', 64], ['Breakdown', 16], ['Drop', 64], ['Outro', 32]] },
-    { id: 'melodictechno', group: 'Club', name: 'Melodic Techno', bpm: 124, s: [['Intro', 32], ['Groove', 48], ['Breakdown', 32], ['Build', 8], ['Drop', 48], ['Outro', 32]] },
-    { id: 'house', group: 'Club', name: 'House', bpm: 124, s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 32], ['Breakdown', 16], ['Drop', 32], ['Outro', 32]] },
-    { id: 'deephouse', group: 'Club', name: 'Deep House', bpm: 122, s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 32], ['Groove', 32], ['Outro', 32]] },
-    { id: 'techhouse', group: 'Club', name: 'Tech House', bpm: 126, s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 48], ['Groove', 16], ['Breakdown', 16], ['Drop', 32], ['Outro', 32]] },
-    { id: 'afrohouse', group: 'Club', name: 'Afro House', bpm: 122, s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 48], ['Breakdown', 16], ['Drop', 32], ['Outro', 32]] },
-    { id: 'proghouse', group: 'Club', name: 'Progressive House', bpm: 128, s: [['Intro', 32], ['Groove', 32], ['Breakdown', 32], ['Build', 16], ['Drop', 32], ['Groove', 16], ['Outro', 32]] },
-    { id: 'trance', group: 'Club', name: 'Trance', bpm: 138, s: [['Intro', 32], ['Groove', 32], ['Breakdown', 32], ['Build', 16], ['Drop', 32], ['Groove', 16], ['Outro', 32]] },
-    { id: 'hardstyle', group: 'Club', name: 'Hardstyle', bpm: 150, s: [['Intro', 16], ['Breakdown', 32], ['Build', 16], ['Drop', 32], ['Breakdown', 32], ['Build', 16], ['Drop', 32], ['Outro', 16]] },
-    { id: 'ukg', group: 'Club', name: 'UK Garage', bpm: 132, s: [['Intro', 16], ['Groove', 32], ['Breakdown', 16], ['Drop', 32], ['Breakdown', 8], ['Drop', 32], ['Outro', 16]] },
-    { id: 'breaks', group: 'Club', name: 'Breaks', bpm: 130, s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 32], ['Breakdown', 16], ['Drop', 32], ['Outro', 16]] },
+    Object.assign({ id: 'hardhouse', group: 'Club', name: 'Hard House', bpm: 148, t: [124, 160], s: [['Intro', 32], ['Groove', 16], ['Breakdown', 32], ['Build', 8], ['Drop', 32], ['Groove', 16], ['Breakdown', 16], ['Build', 8], ['Drop', 32], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'techno', group: 'Club', name: 'Techno', bpm: 132, t: [118, 155], s: [['Intro', 32], ['Groove', 64], ['Breakdown', 16], ['Drop', 64], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'hardtechno', group: 'Club', name: 'Hard Techno / Schranz', bpm: 150, t: [135, 170], s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Build', 8], ['Drop', 48], ['Breakdown', 16], ['Drop', 32], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'melodictechno', group: 'Club', name: 'Melodic Techno', bpm: 124, t: [112, 135], s: [['Intro', 32], ['Groove', 48], ['Breakdown', 32], ['Build', 8], ['Drop', 48], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'house', group: 'Club', name: 'House', bpm: 124, t: [112, 132], s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 32], ['Breakdown', 16], ['Drop', 32], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'deephouse', group: 'Club', name: 'Deep House', bpm: 122, t: [108, 128], s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 32], ['Groove', 32], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'techhouse', group: 'Club', name: 'Tech House', bpm: 126, t: [118, 132], s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 48], ['Groove', 16], ['Breakdown', 16], ['Drop', 32], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'afrohouse', group: 'Club', name: 'Afro House', bpm: 122, t: [110, 130], s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 48], ['Breakdown', 16], ['Drop', 32], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'proghouse', group: 'Club', name: 'Progressive House', bpm: 128, t: [118, 134], s: [['Intro', 32], ['Groove', 32], ['Breakdown', 32], ['Build', 16], ['Drop', 32], ['Groove', 16], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'trance', group: 'Club', name: 'Trance', bpm: 138, t: [125, 150], s: [['Intro', 32], ['Groove', 32], ['Breakdown', 32], ['Build', 16], ['Drop', 32], ['Groove', 16], ['Outro', 32]] }, CLUB),
+    Object.assign({ id: 'hardstyle', group: 'Club', name: 'Hardstyle', bpm: 150, t: [140, 165], s: [['Intro', 16], ['Breakdown', 32], ['Build', 16], ['Drop', 32], ['Breakdown', 32], ['Build', 16], ['Drop', 32], ['Outro', 16]] }, CLUB),
+    Object.assign({ id: 'ukg', group: 'Club', name: 'UK Garage', bpm: 132, t: [125, 142], s: [['Intro', 16], ['Groove', 32], ['Breakdown', 16], ['Drop', 32], ['Breakdown', 8], ['Drop', 32], ['Outro', 16]] }, CLUB, { len: [3.5, null] }),
+    Object.assign({ id: 'breaks', group: 'Club', name: 'Breaks', bpm: 130, t: [120, 145], s: [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Drop', 32], ['Breakdown', 16], ['Drop', 32], ['Outro', 16]] }, CLUB),
     // bass
-    { id: 'dnb', group: 'Bass music', name: 'Drum & Bass', bpm: 174, s: [['Intro', 32], ['Build', 8], ['Drop', 32], ['Breakdown', 32], ['Build', 8], ['Drop', 32], ['Outro', 32]] },
-    { id: 'dubstep', group: 'Bass music', name: 'Dubstep', bpm: 140, s: [['Intro', 16], ['Build', 8], ['Drop', 32], ['Breakdown', 16], ['Build', 8], ['Drop', 32], ['Outro', 16]] },
-    { id: 'futurebass', group: 'Bass music', name: 'Future Bass', bpm: 150, s: [['Intro', 8], ['Verse', 16], ['Build', 8], ['Drop', 16], ['Verse', 16], ['Build', 8], ['Drop', 16], ['Outro', 8]] },
-    // songs
-    { id: 'pop', group: 'Songs', song: true, name: 'Pop', bpm: 118, s: [['Intro', 4], ['Verse', 16], ['Pre-chorus', 8], ['Chorus', 16], ['Verse', 16], ['Pre-chorus', 8], ['Chorus', 16], ['Bridge', 8], ['Chorus', 16]] },
-    { id: 'hiphop', group: 'Songs', song: true, name: 'Hip-Hop', bpm: 90, s: [['Intro', 4], ['Verse', 16], ['Hook', 8], ['Verse', 16], ['Hook', 8], ['Verse', 16], ['Hook', 8], ['Outro', 4]] },
-    { id: 'trap', group: 'Songs', song: true, name: 'Trap', bpm: 140, s: [['Intro', 8], ['Hook', 16], ['Verse', 16], ['Hook', 16], ['Verse', 16], ['Hook', 16], ['Outro', 8]] },
-    { id: 'rnb', group: 'Songs', song: true, name: 'R&B', bpm: 95, s: [['Intro', 4], ['Verse', 8], ['Pre-chorus', 4], ['Chorus', 8], ['Verse', 8], ['Pre-chorus', 4], ['Chorus', 8], ['Bridge', 8], ['Chorus', 8], ['Outro', 4]] },
-    { id: 'afrobeats', group: 'Songs', song: true, name: 'Afrobeats', bpm: 105, s: [['Intro', 8], ['Hook', 8], ['Verse', 16], ['Hook', 8], ['Verse', 16], ['Hook', 8], ['Outro', 8]] },
-    { id: 'indie', group: 'Songs', song: true, name: 'Indie / Rock', bpm: 120, s: [['Intro', 8], ['Verse', 16], ['Chorus', 16], ['Verse', 16], ['Chorus', 16], ['Bridge', 8], ['Chorus', 16], ['Outro', 8]] }
+    { id: 'dnb', group: 'Bass music', name: 'Drum & Bass', bpm: 174, t: [160, 185], v: 'club', len: [3.5, null], dj: true, s: [['Intro', 32], ['Build', 8], ['Drop', 32], ['Breakdown', 32], ['Build', 8], ['Drop', 32], ['Outro', 32]] },
+    { id: 'dubstep', group: 'Bass music', name: 'Dubstep', bpm: 140, t: [130, 150], v: 'club', len: [3, null], dj: true, s: [['Intro', 16], ['Build', 8], ['Drop', 32], ['Breakdown', 16], ['Build', 8], ['Drop', 32], ['Outro', 16]] },
+    { id: 'futurebass', group: 'Bass music', name: 'Future Bass', bpm: 150, t: [125, 175], v: 'club', len: [2.5, 5], dj: false, s: [['Intro', 8], ['Groove', 16], ['Build', 8], ['Drop', 16], ['Groove', 16], ['Build', 8], ['Drop', 16], ['Outro', 8]] },
+    // beats & downtempo
+    { id: 'trap', group: 'Beats & downtempo', name: 'Trap', bpm: 140, t: [115, 170], v: 'beat', len: [2, 4], dj: false, s: [['Intro', 8], ['Hook', 16], ['Verse', 16], ['Hook', 16], ['Verse', 16], ['Hook', 16], ['Outro', 8]] },
+    { id: 'hiphop', group: 'Beats & downtempo', name: 'Hip-Hop', bpm: 90, t: [70, 115], v: 'beat', len: [2, 4], dj: false, s: [['Intro', 4], ['Verse', 16], ['Hook', 8], ['Verse', 16], ['Hook', 8], ['Verse', 16], ['Hook', 8], ['Outro', 4]] },
+    { id: 'downtempo', group: 'Beats & downtempo', name: 'Downtempo / Electronica', bpm: 100, t: [78, 125], v: 'club', len: [3, 7], dj: false, s: [['Intro', 16], ['Groove', 32], ['Breakdown', 16], ['Build', 8], ['Drop', 32], ['Outro', 16]] }
   ];
+  // Everything genre-dependent comes from here: tempo range, section names, length, DJ wording
+  function profile() { const g = genreById(S.genreId); return { tempo: g.t, vocab: g.v, len: g.len, dj: g.dj, what: (/^[aeiou]/i.test(g.name) ? 'an ' : 'a ') + g.name + (g.v === 'beat' ? ' beat' : ' track') }; }
+  const words = () => profile().vocab === 'beat' ? { brk: 'bridge', drop: 'hook', Brk: 'Bridge', Drop: 'Hook' } : { brk: 'breakdown', drop: 'drop', Brk: 'Breakdown', Drop: 'Drop' };
+  // Checks you can switch off. Defaults depend on the genre.
+  const CHECKS = [
+    { id: 'length', name: 'Track length', d: 'Compared with the typical length of the genre.' },
+    { id: 'breakdown', name: 'Breakdown / bridge', d: 'Is there a quieter part before the next big moment?' },
+    { id: 'runup', name: 'Run-up before drops / hooks', d: 'Fill, riser, gap or automation in the bars before.' },
+    { id: 'samehigh', name: 'Last drop = first drop', d: 'Does the later drop or hook step up?' },
+    { id: 'nochange', name: 'Long parts without change', d: 'Something should move every 8–16 bars.' },
+    { id: 'longsection', name: 'Long sections (mixdown)', d: 'Sections of 32 bars or more.' },
+    { id: 'fx', name: 'FX and transitions', d: 'Risers, impacts and sweeps found by track name.' },
+    { id: 'automation', name: 'Amount of automation', d: 'Ableton sets only.' },
+    { id: 'repeats', name: 'Repeated patterns', d: 'Identical clips over many bars.' },
+    { id: 'sectiongrid', name: 'Sections on the 4-bar grid', d: 'Changes on bar 1, 5, 9 …' },
+    { id: 'entrygrid', name: 'Entries on the 4-bar grid', d: 'Elements coming in on a 4-bar line.' },
+    { id: 'introkick', name: 'Kick in the intro (DJ)', d: 'DJs want a clear kick to mix in.', dj: true },
+    { id: 'outrokick', name: 'Kick in the outro (DJ)', d: 'DJs want a clear kick to mix out.', dj: true },
+    { id: 'empty', name: 'Empty tracks or silent stems', d: '' },
+    { id: 'session', name: 'Clips only in Session View', d: 'Ableton sets only.' }
+  ];
+  function checkDefault(c) { const g = genreById(S.genreId); if (c.dj) return !!g.dj; if (c.id === 'breakdown' && g.v === 'beat') return false; return true; }
+  const checkOn = id => { const c = CHECKS.find(x => x.id === id); if (!c) return true; return S.checks && id in S.checks ? !!S.checks[id] : checkDefault(c); };
   function genreOptions(prefix, suffix) {
     const groups = [...new Set(GENRES.map(g => g.group))];
     return groups.map(gr => `<optgroup label="${gr}">${GENRES.filter(g => g.group === gr).map(g => `<option value="${prefix}${g.id}">${esc(g.name)}${suffix(g)}</option>`).join('')}</optgroup>`).join('');
   }
   if (!S.genreId || !GENRES.some(g => g.id === S.genreId)) S.genreId = 'hardhouse';
-  if (!S.cmpBasis || S.cmpBasis === 'avg' && !S.refs.length) S.cmpBasis = null;
+  const validGenreRef = id => !String(id || '').startsWith('genre:') || GENRES.some(g => 'genre:' + g.id === id);
+  if (!S.cmpBasis || S.cmpBasis === 'avg' && !S.refs.length || !validGenreRef(S.cmpBasis)) S.cmpBasis = null;
+  if (!validGenreRef(S.planRef)) S.planRef = 'genre:' + S.genreId;
+  if (!S.checks || typeof S.checks !== 'object') S.checks = {};
   const genreById = id => GENRES.find(g => g.id === id) || GENRES[0];
   const EN = { intro: 0.45, outro: 0.45, groove: 0.72, brk: 0.3, build: 0.6, drop: 1 };
   function genreRef(id) {
@@ -1840,26 +1917,55 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     const agr = Math.round(A.agreement * 100);
     return `<div class="ref-h"><h3>Average of ${includedRefs().length} references</h3>
         <span class="small muted">Line up by</span>
-        <div class="seg" role="group" aria-label="Line up references by"><button data-al="start" aria-pressed="${S.avgAlign === 'start'}">Start</button><button data-al="drop" aria-pressed="${S.avgAlign === 'drop'}">First drop</button></div></div>
+        <div class="seg" role="group" aria-label="Line up references by"><button data-al="start" aria-pressed="${S.avgAlign === 'start'}">Start</button><button data-al="drop" aria-pressed="${S.avgAlign === 'drop'}">First ${words().drop}</button></div></div>
       <div class="ref-meta"><span>${A.nBars} bars</span><span>≈ ${fmtTime(A.duration)} at ${A.bpm} BPM</span><span>Agreement <b style="color:${agr >= 75 ? '#7fd8a8' : agr >= 50 ? 'var(--tape)' : '#ff8a8f'}">${agr}%</b></span></div>
       <div class="avg-tl"></div>
       <p class="note" style="margin-top:10px">${S.avgAlign === 'drop' ? 'The references are shifted so their first drops line up.' : 'All references start at bar 1, so different intro lengths blur the picture.'} Low agreement means the references are built differently and the average says less.</p>`;
   }
   function renderGenre() {
     const sel = $('#genre-sel');
-    sel.innerHTML = genreOptions('', g => ` · ~${g.bpm} BPM`);
-    sel.value = S.genreId;
+    renderGenreSelects(); void sel;
     const G = genreRef(S.genreId);
     $('#genre-h').textContent = S.refs.length ? 'Genre average' : 'No tracks at hand? Use a genre average';
+    const compact = S.refs.length && !S.mergeGenre;
+    $('#genre-tl').hidden = !!compact; $('#genre-src').hidden = !!compact;
     $('#genre-src').textContent = `${GENRE_SOURCE}${S.refs.length && !S.mergeGenre ? ' Not used right now, because you added your own tracks. You can mix it into their average above.' : ''}`;
     timeline($('#genre-tl'), { nBars: G.nBars, sections: G.sections, energy: G.energy, kick: G.kick, title: G.file, sub: `${G.nBars} bars ≈ ${fmtTime(barsToSec(G.nBars, (projView() || {}).tempo || G.bpm))}${projView() ? ' at your tempo' : ''}` });
   }
-  $('#genre-sel').addEventListener('change', e => {
-    S.genreId = e.target.value;
-    if (!S.refs.length || String(S.cmpBasis).startsWith('genre:')) S.cmpBasis = 'genre:' + S.genreId;
-    if (S.genre === undefined || GENRES.some(g => g.name === S.genre) || S.genre === 'Hard House / Groove') S.genre = genreById(S.genreId).name;
-    save(); renderGenre(); renderChrome();
-  });
+  // One genre setting. Changing it re-runs every analysis whose audio is still in this session.
+  let genreBusy = null;
+  async function setGenre(id) {
+    if (!GENRES.some(g => g.id === id) || id === S.genreId) return;
+    S.genreId = id;
+    if (!S.refs.length || String(S.cmpBasis).startsWith('genre:')) S.cmpBasis = 'genre:' + id;
+    if (String(S.planRef).startsWith('genre:')) S.planRef = 'genre:' + id;
+    PV = null; save();
+    const job = genreBusy = {};
+    const stale = [];
+    for (const r of S.refs) {
+      if (r.demo) continue;
+      if (!envCache[r.id]) { stale.push(r.file); continue; }
+      Object.assign(r, refFromAnalysis(r.id, r.file, C.analyzeEnvelope(envCache[r.id], { bpm: r.manualBpm || null, profile: profile() }), r.use));
+      if (AUDIO['ref:' + r.id]) Object.assign(AUDIO['ref:' + r.id], { off: r.firstBarTime, spb: 240 / r.bpm });
+      await tick(); if (job !== genreBusy) return;
+    }
+    if (S.proj && !S.demo) {
+      if (S.proj.kind === 'mix') { if (mixEnv) await runMix(true); else stale.push(S.proj.file); }
+      else if (S.proj.grid && S.proj.grid.source === 'stems' && stemFeats) await runStems(true);
+      if (job !== genreBusy) return;
+    }
+    PV = null; save();
+    const g = genreById(id).name;
+    const msg = stale.length ? `Genre set to ${esc(g)}. ${esc(stale.join(', '))} ${stale.length === 1 ? 'keeps its' : 'keep their'} old analysis, because audio isn’t kept between visits. Add ${stale.length === 1 ? 'the file' : 'the files'} again to re-analyse.` : `Genre set to ${esc(g)}.`;
+    if (S.proj) status('#st-proj', msg, !!stale.length);
+    renderGenreSelects();
+    if (S.step === 's1') renderTrackStep(); else if (S.step === 's2') renderRefList(); else if (S.step === 's3') renderResults(); else if (S.step === 's4') renderPlan();
+    renderChrome();
+  }
+  function renderGenreSelects() {
+    ['#genre-s1', '#genre-sel'].forEach(sel => { const el = $(sel); if (!el) return; if (!el.options.length) el.innerHTML = genreOptions('', g => ` · ~${g.bpm} BPM`); el.value = S.genreId; });
+  }
+  ['#genre-s1', '#genre-sel'].forEach(sel => $(sel).addEventListener('change', e => setGenre(e.target.value)));
   function renderRefList() {
     renderGenre();
     const el = $('#ref-list');
@@ -1888,7 +1994,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       if (!(v > 50 && v < 250)) return status('#st-ref', 'Enter a tempo between 50 and 250 BPM.', true);
       if (!envCache[id]) return status('#st-ref', `The audio of “${esc(r.file)}” isn’t kept between visits. Remove it, add the file again, then set the tempo.`, true);
       status('#st-ref', 'Re-analyzing…', false, true); await tick();
-      Object.assign(r, refFromAnalysis(id, r.file, C.analyzeEnvelope(envCache[id], { bpm: v }), r.use));
+      Object.assign(r, refFromAnalysis(id, r.file, C.analyzeEnvelope(envCache[id], { bpm: v, profile: profile() }), r.use), { manualBpm: v });
       if (refFiles[id]) { const pcm = await decodeAudio(refFiles[id]); r.snd = C.audioMetrics(pcm.L, pcm.R, pcm.sr, { bpm: r.bpm, firstBarTime: r.firstBarTime, nBars: r.nBars }); }
       if (AUDIO['ref:' + id]) Object.assign(AUDIO['ref:' + id], { off: r.firstBarTime, spb: 240 / r.bpm });
       save(); renderRefList(); status('#st-ref', `“${esc(r.file)}” re-analyzed at ${v} BPM.`);
@@ -1963,11 +2069,11 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     $('#stems-rerun').disabled = false;
     await runStems();
   }
-  async function runStems() {
+  async function runStems(regen) {
     if (!stemFeats) return;
     let bpm = parseFloat($('#stems-bpm').value), detected = false;
     status('#st-proj', `Analyzing ${plural(stemFeats.length, 'stem')}…`, false, true); await tick();
-    if (!(bpm > 50 && bpm < 250)) { bpm = C.tempoFromStems(stemFeats); detected = true; }
+    if (!(bpm > 50 && bpm < 250)) { bpm = C.tempoFromStems(stemFeats, profile()); detected = true; }
     const g = C.stemsToGrid(stemFeats, bpm, 4);
     leaveDemo();
     S.proj = { kind: 'grid', file: stemNames, grid: g };
@@ -1977,21 +2083,21 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       S.proj.sndSource = 'stems';
       setAudio('proj', URL.createObjectURL(wavBlob(stemMix.L, stemMix.R, stemMix.sr)), 0, 240 / bpm, stemNames + ' (stems mixed)');
     }
-    afterProj(`${plural(g.tracks.length, 'stem')} with content at ${bpm} BPM${detected ? ' (detected; to change it, use a different file and set the tempo yourself)' : ''}.`);
+    afterProj(`${plural(g.tracks.length, 'stem')} with content at ${bpm} BPM${detected ? ` (detected in the ${esc(genreById(S.genreId).name)} range; if it’s wrong, type the tempo and press Re-analyze)` : ''}.`, regen);
   }
   wireDrop('#drop-stems', '#in-stems', handleStems, true);
-  $('#stems-rerun').addEventListener('click', runStems);
+  $('#stems-rerun').addEventListener('click', () => runStems());
   let mixEnv = null, mixName = '', mixPcm = null, mixFile = null;
   async function handleMix(file) {
     status('#st-proj', `Decoding “${esc(file.name)}”…`, false, true); await tick();
     try { const pcm = await decodeAudio(file); mixEnv = C.onsetEnvelope(pcm.x, pcm.sr); mixName = baseName(file); mixPcm = pcm; mixFile = file; $('#mix-rerun').disabled = false; await runMix(); }
     catch (e) { status('#st-proj', 'Couldn’t read the file. Try an MP3 or WAV export.', true); }
   }
-  async function runMix() {
+  async function runMix(regen) {
     if (!mixEnv) return;
     status('#st-proj', 'Analyzing…', false, true); await tick();
     const v = parseFloat($('#mix-bpm').value);
-    const m = C.analyzeMixdown(mixEnv, v > 50 && v < 250 ? v : null);
+    const m = C.analyzeMixdown(mixEnv, v > 50 && v < 250 ? v : null, profile());
     leaveDemo();
     S.proj = { kind: 'mix', file: mixName, mix: m };
     if (mixPcm) {
@@ -2000,11 +2106,15 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       S.proj.sndSource = 'mix';
       setAudio('proj', URL.createObjectURL(mixFile), m.firstBarTime || 0, 240 / m.tempo, mixName);
     }
-    afterProj(`Analyzed at ${m.tempo} BPM${v > 50 ? '' : ' (detected; to change it, use a different file and set the tempo yourself)'}.`);
+    afterProj(`Analyzed at ${m.tempo} BPM${v > 50 ? '' : ` (detected in the ${esc(genreById(S.genreId).name)} range; if it’s wrong, type the tempo and press Re-analyze)`}.`, regen);
   }
   wireDrop('#drop-mix', '#in-mix', handleMix);
-  $('#mix-rerun').addEventListener('click', runMix);
-  function afterProj(msg) { PV = null; replacing = false; save(); status('#st-proj', msg); renderTrackStep(true); renderChrome(); }
+  $('#mix-rerun').addEventListener('click', () => runMix());
+  function afterProj(msg, regen) {
+    PV = null;
+    if (regen) { save(); return; }
+    replacing = false; S.maxStep = 1; save(); status('#st-proj', msg); renderTrackStep(true); renderChrome();
+  }
 
   let PV = null;
   function viewOf(P) {
@@ -2013,7 +2123,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       const m = P.mix;
       return { source: 'mix', file: P.file, tempo: m.tempo, numerator: 4, nBars: m.nBars, seconds: m.seconds, key: null, sections: m.sections, findings: m.findings, energy: m.energy, kick: m.kickBar, auto: null, lanes: null, tracks: [], empty: [], autoRanges: [], hasAutomation: false };
     }
-    const g = P.grid, a = C.analyzeGrid(g);
+    const g = P.grid, a = C.analyzeGrid(g, profile());
     const lanes = {};
     for (const k in C.CATS) if (a.catBars[k].some(v => v > 0)) lanes[k] = a.catBars[k];
     const ranges = [];
@@ -2025,10 +2135,9 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       empty: g.extra.empty, autoRanges: ranges, hasAutomation: g.hasAutomation
     };
   }
-  const CLUB_ONLY = /club track|kick in the intro|kickless outro|off the 4-bar grid/i;
   function projView() {
     if (!PV) PV = viewOf(S.proj);
-    if (PV && genreById(S.genreId).song && !S.refs.length) return Object.assign({}, PV, { findings: PV.findings.filter(f => !CLUB_ONLY.test(f.title)) });
+    if (PV) return Object.assign({}, PV, { findings: PV.findings.filter(f => !f.id || checkOn(f.id)) });
     return PV;
   }
 
@@ -2063,6 +2172,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   }
 
   function renderTrackStep(lay) {
+    renderGenreSelects();
     const P = projView();
     const showInput = !P || replacing;
     $('#s1-input').hidden = !showInput;
@@ -2113,25 +2223,25 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     };
   }
   function deltaCards(fm, fr, P, R) {
-    const out = [];
+    const out = [], W = words();
     const diff = (a, b) => a - b;
-    const words = (d, more, less) => d === 0 ? 'same' : `${Math.abs(d)} bars ${d > 0 ? more : less}`;
+    const say = (d, more, less) => d === 0 ? 'same' : `${Math.abs(d)} bars ${d > 0 ? more : less}`;
     const dl = diff(fm.bars, fr.bars);
-    out.push({ k: 'Length', v: `${fm.bars} vs ${fr.bars} bars`, d: `${words(dl, 'longer', 'shorter')} · ${fmtTime(P.seconds)} vs ${fmtTime(R.duration)}`, off: Math.abs(dl) > fr.bars * 0.2 });
+    out.push({ k: 'Length', v: `${fm.bars} vs ${fr.bars} bars`, d: `${say(dl, 'longer', 'shorter')} · ${fmtTime(P.seconds)} vs ${fmtTime(R.duration)}`, off: Math.abs(dl) > fr.bars * 0.2 });
     const di = diff(fm.intro, fr.intro);
-    out.push({ k: 'Intro', v: `${fm.intro || '–'} vs ${fr.intro || '–'} bars`, d: words(di, 'longer', 'shorter'), off: di <= -8 });
+    out.push({ k: 'Intro', v: `${fm.intro || '–'} vs ${fr.intro || '–'} bars`, d: say(di, 'longer', 'shorter'), off: di <= -8 });
     if (fr.fb != null || fm.fb != null) {
       const v = `bar ${fm.fb != null ? fm.fb + 1 : '–'} vs ${fr.fb != null ? fr.fb + 1 : '–'}`;
-      const d = fm.fb != null && fr.fb != null ? words(fm.fb - fr.fb, 'later', 'earlier') : fm.fb == null ? 'you have no breakdown' : '';
-      out.push({ k: 'First breakdown', v, d, off: fm.fb == null || (fr.fb != null && Math.abs(fm.fb - fr.fb) >= 8) });
-      if (fm.fbLen != null && fr.fbLen != null) out.push({ k: 'Breakdown length', v: `${fm.fbLen} vs ${fr.fbLen} bars`, d: words(fm.fbLen - fr.fbLen, 'longer', 'shorter'), off: fm.fbLen < fr.fbLen / 2 });
+      const d = fm.fb != null && fr.fb != null ? say(fm.fb - fr.fb, 'later', 'earlier') : fm.fb == null ? `you have no ${W.brk}` : '';
+      out.push({ k: `First ${W.brk}`, v, d, off: fm.fb == null || (fr.fb != null && Math.abs(fm.fb - fr.fb) >= 8) });
+      if (fm.fbLen != null && fr.fbLen != null) out.push({ k: `${W.Brk} length`, v: `${fm.fbLen} vs ${fr.fbLen} bars`, d: say(fm.fbLen - fr.fbLen, 'longer', 'shorter'), off: fm.fbLen < fr.fbLen / 2 });
     }
     if (fr.fd != null || fm.fd != null) {
-      const d = fm.fd != null && fr.fd != null ? words(fm.fd - fr.fd, 'later', 'earlier') : fm.fd == null ? 'no drop detected' : '';
-      out.push({ k: 'First drop', v: `bar ${fm.fd != null ? fm.fd + 1 : '–'} vs ${fr.fd != null ? fr.fd + 1 : '–'}`, d, off: fm.fd == null || (fr.fd != null && Math.abs(fm.fd - fr.fd) >= 8) });
+      const d = fm.fd != null && fr.fd != null ? say(fm.fd - fr.fd, 'later', 'earlier') : fm.fd == null ? `no ${W.drop} detected` : '';
+      out.push({ k: `First ${W.drop}`, v: `bar ${fm.fd != null ? fm.fd + 1 : '–'} vs ${fr.fd != null ? fr.fd + 1 : '–'}`, d, off: fm.fd == null || (fr.fd != null && Math.abs(fm.fd - fr.fd) >= 8) });
     }
-    out.push({ k: 'Breakdowns / drops', v: `${fm.breaks}/${fm.drops} vs ${fr.breaks}/${fr.drops}`, d: fm.breaks === fr.breaks && fm.drops === fr.drops ? 'same shape' : 'different shape', off: fm.breaks < fr.breaks || fm.drops < fr.drops });
-    out.push({ k: 'Outro', v: `${fm.outro || '–'} vs ${fr.outro || '–'} bars`, d: words(fm.outro - fr.outro, 'longer', 'shorter'), off: fm.outro + 8 <= fr.outro });
+    out.push({ k: `${W.Brk}s / ${W.drop}s`, v: `${fm.breaks}/${fm.drops} vs ${fr.breaks}/${fr.drops}`, d: fm.breaks === fr.breaks && fm.drops === fr.drops ? 'same shape' : 'different shape', off: fm.breaks < fr.breaks || fm.drops < fr.drops });
+    out.push({ k: 'Outro', v: `${fm.outro || '–'} vs ${fr.outro || '–'} bars`, d: say(fm.outro - fr.outro, 'longer', 'shorter'), off: fm.outro + 8 <= fr.outro });
     return out;
   }
   function overlayBlock(el, P, R, refName, play) {
@@ -2141,7 +2251,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     if (fm.fd != null) markers.push({ bar: fm.fd, color: '#e5484f' });
     if (fr.fd != null) markers.push({ bar: fr.fd, color: '#e5484f', dash: true });
     const refE = R.energy.slice(0, maxBars);
-    el.innerHTML = `<div class="ovl"></div>${keyHTML([KEY_YOU, KEY_REF, `<svg viewBox="0 0 22 10" aria-hidden="true"><line x1="6" x2="6" y1="0" y2="10" stroke="#e5484f" stroke-width="2"/><line x1="16" x2="16" y1="0" y2="10" stroke="#e5484f" stroke-width="2" stroke-dasharray="3 2"/></svg>First drop: yours, reference`])}
+    el.innerHTML = `<div class="ovl"></div>${keyHTML([KEY_YOU, KEY_REF, `<svg viewBox="0 0 22 10" aria-hidden="true"><line x1="6" x2="6" y1="0" y2="10" stroke="#e5484f" stroke-width="2"/><line x1="16" x2="16" y1="0" y2="10" stroke="#e5484f" stroke-width="2" stroke-dasharray="3 2"/></svg>First ${words().drop}: yours, reference`])}
       ${(() => {
         const all = deltaCards(fm, fr, P, R), card = c => `<div class="delta${c.off ? ' off' : ''}"><div class="k">${c.k}</div><div class="v">${c.v}</div><div class="d">${esc(c.d)}</div></div>`;
         let top = all.filter(c => c.off).slice(0, 4); if (!top.length) top = all.slice(0, 3);
@@ -2151,7 +2261,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     return timeline(el.querySelector('.ovl'), {
       nBars: P.nBars, maxBars, sections: P.sections, energy: P.energy, kick: P.kick, markers,
       ghost: { sections: R.sections.filter(s => s.start < maxBars), energy: refE },
-      title: P.file, sub: 'over ' + refName, aria: `Energy of ${P.file} with ${refName} as dashed line`, play
+      title: P.file, sub: 'over ' + refName, aria: `Energy of ${P.file} with ${refName} as dashed line`, play, ghostSrc: (play.find(x => x.id.startsWith('ref:')) || {}).id
     });
   }
   // ---------- Sound comparison ----------
@@ -2173,7 +2283,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     { k: 'lufs', name: 'Loudness', unit: 'LUFS', fmt: v => v.toFixed(1) + ' LUFS', hint: (d) => Math.abs(d) < 1.5 ? 'about the same' : `${Math.abs(d).toFixed(1)} dB ${d < 0 ? 'quieter' : 'louder'}`, off: d => Math.abs(d) >= 2, help: 'Integrated loudness, estimated like a loudness meter (EBU R128).' },
     { k: 'lra', name: 'Loudness range', fmt: v => v.toFixed(1) + ' LU', hint: d => Math.abs(d) < 1.5 ? 'about the same' : d < 0 ? `less movement in loudness` : `more movement in loudness`, off: d => Math.abs(d) >= 2, help: 'How much the loudness changes across the track.' },
     { k: 'plr', name: 'Punch (peak to loudness)', fmt: v => v.toFixed(1) + ' dB', hint: d => Math.abs(d) < 1.5 ? 'about the same' : d < 0 ? 'more squashed' : 'more open, more punch', off: d => Math.abs(d) >= 2, help: 'Lower means more compression and limiting.' },
-    { k: 'contrast', name: 'Drop vs. breakdown', fmt: v => v.toFixed(1) + ' dB', hint: d => Math.abs(d) < 1.5 ? 'about the same' : d < 0 ? 'breakdowns not as clearly quieter' : 'more contrast', off: d => d <= -2, help: 'How much louder the drops are than the breakdowns.' },
+    { k: 'contrast', get name() { const W = words(); return `${W.Drop} vs. ${W.brk}`; }, fmt: v => v.toFixed(1) + ' dB', hint: d => Math.abs(d) < 1.5 ? 'about the same' : d < 0 ? `${words().brk}s not as clearly quieter` : 'more contrast', off: d => d <= -2, get help() { const W = words(); return `How much louder the ${W.drop}s are than the ${W.brk}s.`; } },
     { k: 'low', name: 'Low end (below 150 Hz)', fmt: pct, hint: d => Math.abs(d) < 0.05 ? 'about the same' : d < 0 ? 'less low end' : 'more low end', off: d => Math.abs(d) >= 0.08, help: 'Share of the energy in kick and bass.' },
     { k: 'mid', name: 'Mids', fmt: pct, hint: d => Math.abs(d) < 0.05 ? 'about the same' : d < 0 ? 'thinner mids' : 'fuller mids', off: d => Math.abs(d) >= 0.08, help: 'Share of the energy between 150 Hz and 4 kHz.' },
     { k: 'high', name: 'Highs (above 4 kHz)', fmt: pct, hint: d => Math.abs(d) < 0.01 ? 'about the same' : d < 0 ? 'darker' : 'brighter', off: d => Math.abs(d) >= 0.015, help: 'Share of the energy in hats, air and brightness.' },
@@ -2184,14 +2294,20 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     const mine = mySnd(P), ref = sndOf(R);
     if (!mine) return `<div class="panel"><h2>Sound</h2><p class="lede">${S.proj && S.proj.kind === 'grid' && S.proj.grid.source === 'als' ? 'An Ableton set has no audio in it.' : 'The audio of your track isn’t kept between visits.'} Add a mixdown or stems to measure loudness, dynamics, frequency balance, width and density.</p><button class="btn" data-go="s1">${I.upload} Add audio of your track</button></div>`;
     const name = R ? (R.isAverage ? 'Your references' : R.isGenre ? '' : 'Reference') : '';
-    const rows = SND_ROWS.filter(r => mine[r.k] != null).map(r => {
+    const rowHTML = r => {
       const has = ref && ref[r.k] != null, d = has ? mine[r.k] - ref[r.k] : null;
       return `<tr class="${has && r.off(d) ? 'off' : ''}"><td><b>${r.name}</b><span class="snd-help">${r.help}</span></td><td class="n">${r.fmt(mine[r.k])}</td>${ref ? `<td class="n">${has ? r.fmt(ref[r.k]) : '–'}</td><td>${has ? esc(r.hint(d)) : ''}</td>` : ''}</tr>`;
-    }).join('');
+    };
+    const avail = SND_ROWS.filter(r => mine[r.k] != null);
+    const isOff = r => ref && ref[r.k] != null && r.off(mine[r.k] - ref[r.k]);
+    const first = ref && avail.some(isOff) ? avail.filter(isOff) : avail, later = avail.filter(r => !first.includes(r));
+    const head = `<thead><tr><th></th><th>Yours</th>${ref ? `<th>${esc(R.isAverage ? 'Your references' : 'Reference')}</th><th>Difference</th>` : ''}</tr></thead>`;
+    const rows = first.map(rowHTML).join('');
+    const moreRows = later.length ? `<details class="more"><summary>${I.chev}${ref ? 'Similar to the reference' : 'More measurements'} (${later.length})</summary><div class="tbl-wrap"><table class="tbl snd">${head}<tbody>${later.map(rowHTML).join('')}</tbody></table></div></details>` : '';
     const offCount = ref ? SND_ROWS.filter(r => mine[r.k] != null && ref[r.k] != null && r.off(mine[r.k] - ref[r.k])).length : 0;
     return `<div class="panel"><h2>Sound</h2>
       <p class="lede">${ref ? (offCount ? `${plural(offCount, 'point')} differ clearly from ${esc(refLabel(R))}.` : `Close to ${esc(refLabel(R))} on all points.`) : R && R.isGenre ? 'Genre averages have no audio, so this shows your track only. Add reference tracks to compare the sound.' : 'Your track’s sound.'}${S.proj.sndSource === 'stems' ? ' Measured from your stems added together, without your master chain, so loudness and punch can differ from the finished master.' : ''}</p>
-      <div class="tbl-wrap"><table class="tbl snd"><thead><tr><th></th><th>Yours</th>${ref ? `<th>${esc(name)}</th><th>Difference</th>` : ''}</tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl snd">${head}<tbody>${rows}</tbody></table></div>${moreRows}
       <p class="note" style="margin-top:10px">Measured in your browser. Loudness follows the EBU R128 method and lands within about half a dB of a loudness meter.</p></div>`;
   }
   function renderResults(lay) {
@@ -2213,11 +2329,12 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     const secRows = P.sections.map(s => `<tr><td><span class="sw"><span class="cap" style="background:${KIND_DOT[kindOf(s.label)] || (KIND_DIM[kindOf(s.label)] ? 'var(--tape-dim)' : 'var(--tape)')}"></span>${esc(s.label)}</span></td><td class="n">${s.start + 1}–${s.start + s.len}</td><td class="n">${s.len}</td><td>${(s.cats || []).map(c => `<span class="chip"><span class="cap" style="background:${C.CATS[c].color}"></span>${esc(C.CATS[c].name)}</span>`).join('') || ebar(s.energy)}</td></tr>`).join('');
     const tracks = P.tracks.map(t => `<tr><td><span class="sw"><span class="cap" style="background:${C.CATS[t.cat].color}"></span>${esc(t.name)}</span></td><td><select class="field cat-sel" data-tid="${esc(t.id)}" aria-label="Category of ${esc(t.name)}">${catOpts(t.cat)}</select></td><td class="n">${t.from >= 0 ? (t.from + 1) + '–' + t.to : '–'}</td></tr>`).join('');
     out.innerHTML = `<div class="panel">
-        ${R && opts ? `<div class="row" style="justify-content:flex-end;margin-bottom:10px"><label for="cmp-basis" class="small muted">Compare with</label><select class="field" id="cmp-basis">${opts}</select></div>` : ''}
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">${genreChip()}${R && opts ? `<span class="row" style="gap:8px"><label for="cmp-basis" class="small muted">Compare with</label><select class="field" id="cmp-basis">${opts}</select></span>` : ''}</div>
         <div id="res-main"></div>
         <p class="sec-info" id="res-sec-info" role="status"></p>
       </div>
       <div class="panel"><h2>Fix first</h2><p class="lede">${warns.length ? 'The biggest structural problems, most important first.' : 'No big structural problems found.'}</p>${findingsHTML(P, { compact: true })}</div>
+      ${checksPanelHTML()}
       ${soundPanelHTML(P, R)}
       ${rest.length ? `<details class="panel"><summary>${I.chev}<span>More to check (${rest.length})</span></summary><div>${rest.map(findItem).join('')}</div></details>` : ''}
       ${goods.length ? `<details class="panel"><summary>${I.chev}<span>What already works (${goods.length})</span></summary><div>${goods.map(findItem).join('')}</div></details>` : ''}
@@ -2225,7 +2342,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Section</th><th>Bars</th><th>Len</th><th>Elements</th></tr></thead><tbody>${secRows}</tbody></table></div>
         ${P.tracks.length ? `<h3 style="font-size:15px;margin:20px 0 4px">${P.source === 'stems' ? 'Stems' : 'Tracks'}</h3><p class="note" style="margin-bottom:8px">The category comes from the name. If one is wrong, change it and everything updates.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Category</th><th>Bars</th></tr></thead><tbody>${tracks}</tbody></table></div>` : ''}
       </details>
-      <p class="note" style="margin:4px 2px 0">Section names (Intro, Drop …) are guesses from kick and energy. Boundaries are usually right; rename them in the plan if needed.</p>
+      <p class="note" style="margin:4px 2px 0">Section names (${words().Drop}, ${words().Brk} …) are guesses from energy and low end. Boundaries are usually right; rename them in the plan if needed.</p>
       ${S.refs.length ? `<details class="panel" id="refs-detail"><summary>${I.chev}<span>References in detail</span></summary><div id="refs-detail-body"></div></details>` : ''}`;
     let api;
     const refSrc = R && !R.isAverage && !R.isGenre && AUDIO['ref:' + R.id] ? [{ id: 'ref:' + R.id, label: 'Reference' }] : [];
@@ -2238,13 +2355,26 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       $('#res-sec-info').innerHTML = `<b>${esc(f.title)}</b> · bars ${f.bars[0] + 1}–${f.bars[1]}`;
       $('#res-main').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
     }));
-    const bs = $('#cmp-basis'); if (bs) { bs.value = S.cmpBasis; bs.addEventListener('change', () => { S.cmpBasis = bs.value; save(); renderResults(); }); }
+    const bs = $('#cmp-basis'); if (bs) { bs.value = S.cmpBasis; bs.addEventListener('change', () => { S.cmpBasis = bs.value; save(); if (bs.value.startsWith('genre:') && bs.value.slice(6) !== S.genreId) setGenre(bs.value.slice(6)); else renderResults(); }); }
+    out.querySelectorAll('[data-chk]').forEach(cb => cb.addEventListener('change', () => {
+      S.checks[cb.dataset.chk] = cb.checked; save(); renderResults();
+      const d = $('#checks-panel'); if (d) { d.open = true; const again = d.querySelector(`[data-chk="${cb.dataset.chk}"]`); if (again) again.focus(); }
+    }));
+    const cr = $('#chk-reset'); if (cr) cr.addEventListener('click', () => { S.checks = {}; save(); renderResults(); const d = $('#checks-panel'); if (d) { d.open = true; const b = $('#chk-reset'); if (b) b.focus(); } });
     out.querySelectorAll('select.cat-sel').forEach(sel => sel.addEventListener('change', () => {
       const t = S.proj.grid.tracks.find(x => x.id === sel.dataset.tid); if (!t) return;
       t.cat = sel.value; PV = null; save(); renderResults(); const d = $('#sec-detail'); if (d) d.open = true;
     }));
     const rd = $('#refs-detail');
     if (rd) rd.addEventListener('toggle', () => { if (rd.open) renderRefsDetail(); });
+  }
+  function genreChip() { const g = genreById(S.genreId); return `<button type="button" class="chip genre-chip" data-go="s1" title="Change the genre in step 1">Genre: ${esc(g.name)}<span class="vh">. Change it in step 1</span></button>`; }
+  function checksPanelHTML() {
+    const g = genreById(S.genreId), on = CHECKS.filter(c => checkOn(c.id)).length, changed = CHECKS.some(c => checkOn(c.id) !== checkDefault(c));
+    return `<details class="panel" id="checks-panel"><summary>${I.chev}<span>Checks (${on} of ${CHECKS.length} on)</span></summary>
+      <p class="note" style="margin-top:6px">${changed ? 'Your own selection.' : `Defaults for ${esc(g.name)}.`} Switch off what doesn’t apply to your track. Your choice is kept.</p>
+      <div class="chk-list">${CHECKS.map(c => `<label><input type="checkbox" data-chk="${c.id}" ${checkOn(c.id) ? 'checked' : ''}><span>${esc(c.name)}${c.d ? `<small>${esc(c.d)}</small>` : ''}</span></label>`).join('')}</div>
+      ${changed ? '<button class="btn sm" id="chk-reset" style="margin-top:10px">Reset to genre defaults</button>' : ''}</details>`;
   }
   function renderRefsDetail() {
     const body = $('#refs-detail-body'), P = projView(), A = avgRef();
@@ -2255,8 +2385,8 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     cols.push({ name: P.file + ' (yours)', x: P });
     const F = cols.map(c => facts(c.x));
     const rows = [
-      ['Length', f => `${f.bars} bars`], ['Intro', f => f.intro ? f.intro + ' bars' : '–'], ['First breakdown', f => f.fb != null ? 'bar ' + (f.fb + 1) : '–'],
-      ['Breakdown length', f => f.fbLen ? f.fbLen + ' bars' : '–'], ['Breakdowns / drops', f => `${f.breaks} / ${f.drops}`], ['First drop', f => f.fd != null ? 'bar ' + (f.fd + 1) : '–'],
+      ['Length', f => `${f.bars} bars`], ['Intro', f => f.intro ? f.intro + ' bars' : '–'], [`First ${words().brk}`, f => f.fb != null ? 'bar ' + (f.fb + 1) : '–'],
+      [`${words().Brk} length`, f => f.fbLen ? f.fbLen + ' bars' : '–'], [`${words().Brk}s / ${words().drop}s`, f => `${f.breaks} / ${f.drops}`], [`First ${words().drop}`, f => f.fd != null ? 'bar ' + (f.fd + 1) : '–'],
       ['Bars with kick', f => f.kick + '%'], ['Avg. section', f => f.avgSec + ' bars'], ['Outro', f => f.outro ? f.outro + ' bars' : '–']
     ];
     const SS = cols.map(c => c.x === P ? mySnd(P) : sndOf(c.x));
@@ -2277,7 +2407,6 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   }
 
   // ---------- Plan ----------
-  const TEMPLATE = [['Intro', 32], ['Groove', 32], ['Breakdown', 16], ['Build', 8], ['Drop', 32], ['Groove', 16], ['Breakdown', 32], ['Build', 8], ['Drop', 32], ['Outro', 32]];
   const TIPS = {
     intro: 'Kick and percussion, little melody, so a DJ can mix in.',
     groove: 'Bass and groove carry it. Bring in or swap an element every 8–16 bars.',
@@ -2292,8 +2421,11 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     if (/chorus|hook/.test(l)) return 'The biggest moment: full arrangement and the hook everyone remembers.';
     if (/verse/.test(l)) return 'Vocals or lead tell the story. Keep the beat lighter than in the chorus.';
     if (/bridge/.test(l)) return 'Something new: other chords, a stripped-back part or a rhythm change.';
-    if (genreById(S.genreId).song && /intro/.test(l)) return 'Short and recognisable: set the mood and get to the first verse or hook fast.';
-    if (genreById(S.genreId).song && /outro/.test(l)) return 'End clean: a last hook line, a fade or a hard stop.';
+    const g = genreById(S.genreId);
+    if (g.v === 'beat' && /intro/.test(l)) return 'Short and recognisable: set the mood and get to the first verse or hook fast.';
+    if (g.v === 'beat' && /outro/.test(l)) return 'End clean: a last hook line, a fade or a hard stop.';
+    if (!g.dj && /intro/.test(l)) return 'Set the mood and bring elements in step by step.';
+    if (!g.dj && /outro/.test(l)) return 'Take elements out one by one, or end clean on a last phrase.';
     return TIPS[keyOf(label)] || '';
   }
   const keyOf = l => /outro/i.test(l) ? 'outro' : /intro/i.test(l) ? 'intro' : kindOf(l) === 'edge' ? 'groove' : kindOf(l);
@@ -2369,8 +2501,8 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
       if (!R) return;
       S.planRef = R.id;
       secs = R.sections.map(s => [s.label, Math.max(4, Math.round(s.len / 4) * 4)]);
-    } else secs = TEMPLATE.map(t => t.slice());
-    S.planBpm = P ? P.tempo : (src === 'ref' && getRef(S.planRef) ? getRef(S.planRef).bpm : 140);
+    } else secs = genreById(S.genreId).s.map(t => t.slice());
+    S.planBpm = P ? P.tempo : (src === 'ref' && getRef(S.planRef) ? getRef(S.planRef).bpm : genreById(S.genreId).bpm);
     const cnt = {}, seen = {};
     secs.forEach(s => cnt[s[0]] = (cnt[s[0]] || 0) + 1);
     secs.forEach(s => { if (cnt[s[0]] > 1 && !/\d$/.test(s[0])) { seen[s[0]] = (seen[s[0]] || 0) + 1; s[0] += ' ' + seen[s[0]]; } });
@@ -2382,7 +2514,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   function planSrcName() {
     if (S.planSrc === 'proj') return 'your own track';
     if (S.planSrc === 'ref') { const R = getRef(S.planRef); return R ? (R.isAverage || R.isGenre ? refLabel(R) : '“' + R.file + '”') : 'a reference'; }
-    return 'the club template';
+    return `the ${genreById(S.genreId).name} template`;
   }
   $$('[data-src]').forEach(b => b.addEventListener('click', () => planFrom(b.dataset.src)));
   const planStarts = () => { let b = 0; return S.plan.map(s => { const st = b; b += s.len; return st; }); };
@@ -2400,7 +2532,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     const P = projView(), tot = planTotal(), bpm = bpmPlan(), starts = planStarts();
     const all = allTodos(), done = all.filter(t => t.done).length;
     const maxBars = Math.max(tot, P ? P.nBars : 0);
-    $('#s4-lede').innerHTML = S.plan.length ? `This is the shape your track could have, based on ${esc(planSrcName())}. Each section below says what to change. Tick things off while you work in your DAW.` : '';
+    $('#s4-lede').innerHTML = S.plan.length ? `This is the shape your track could have, based on ${esc(planSrcName())}. Each section below says what to change. Tick things off while you work in your DAW. ${genreChip()}` : genreChip();
     $('#plan-sum').innerHTML = S.plan.length ? `<div class="stats" style="margin-bottom:6px">
         ${P ? `<div class="stat"><div class="k">Now</div><div class="v">${P.nBars} bars · ${fmtTime(P.seconds)}</div></div>` : ''}
         <div class="stat"><div class="k">Target</div><div class="v">${tot} bars · ${fmtTime(barsToSec(tot, bpm, 4))}</div></div>
@@ -2430,7 +2562,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
     $('#plan-ref-sel').innerHTML = refOptions();
     if (S.planRef && $('#plan-ref-sel').querySelector(`option[value="${S.planRef}"]`)) $('#plan-ref-sel').value = S.planRef;
     $('#plan-bpm').value = bpmPlan();
-    $('#genre').value = S.genre; $('#wish').value = S.wish;
+    $('#wish').value = S.wish;
     const edit = !!S.planEdit;
     $('#plan-edit').innerHTML = edit ? `${I.check} Done editing` : `${I.edit} Edit sections`;
     $('#plan-edit').setAttribute('aria-pressed', String(edit));
@@ -2583,7 +2715,6 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   function flash(btn, txt) { const span = btn.lastChild, o = span.textContent; span.textContent = ' ' + txt; setTimeout(() => span.textContent = o, 1800); }
 
   // ---------- AI ----------
-  $('#genre').addEventListener('input', e => { S.genre = e.target.value; save(); });
   $('#wish').addEventListener('input', e => { S.wish = e.target.value; save(); });
   let sampleFn = null;
   function setAi(m) {
@@ -2608,7 +2739,7 @@ table.snd tr.off td:last-child { color: #ffb4a8; font-weight: 600; }
   })();
   function buildPrompt() {
     const P = projView(), bpm = bpmPlan(), starts = planStarts();
-    let t = `You are an experienced producer and arrangement coach for ${S.genre || 'electronic club music'}. Be direct, concrete and practical; every idea must be doable in any DAW. No filler, no praise without reason.\n\n`;
+    let t = `You are an experienced producer and arrangement coach for ${genreById(S.genreId).name} (electronic music, 4/4). Be direct, concrete and practical; every idea must be doable in any DAW. No filler, no praise without reason.\n\n`;
     if (P) {
       const src = { als: 'an Ableton Live set (tracks, clips, MIDI, automation)', stems: 'exported stems (track names = stem file names; automation is not visible)', mix: 'a single mixdown (only overall energy and kick are visible, no individual elements)' }[P.source];
       t += `## Track “${P.file}”\nAnalyzed from ${src}. ${P.tempo} BPM, ${P.numerator}/4, ${P.nBars} bars (${fmtTime(P.seconds)}).${P.key ? ` Estimated key from MIDI: ${P.key.name} (may be wrong).` : ''}\n`;
@@ -2755,11 +2886,12 @@ Reply ONLY with JSON in exactly this format:
     save(); go('s3');
   });
   function renderBanner() {
-    $('#demo-banner').innerHTML = S.demo && S.step !== 'start' ? `<div class="banner" role="status"><span><b>Example data.</b> The tracks are made up so you can look around.</span><button class="btn sm" id="demo-clear">${I.x} Clear and use my own files</button></div>` : '';
+    $('#demo-banner').innerHTML = (saveFailed ? '<div class="banner err" role="alert"><span><b>Couldn’t save your session.</b> The browser’s storage is full or blocked, so changes are lost when you close the page. Copy your plan to keep it.</span></div>' : '') + (S.demo && S.step !== 'start' ? `<div class="banner" role="status"><span><b>Example data.</b> The tracks are made up so you can look around.</span><button class="btn sm" id="demo-clear">${I.x} Clear and use my own files</button></div>` : '');
     const c = $('#demo-clear'); if (c) c.addEventListener('click', () => { leaveDemo(); S.maxStep = 1; save(); go('s1'); });
   }
 
   // ---------- Start ----------
+  renderGenreSelects();
   if (S.projMode) setMode(S.projMode);
   go(S.step || 'start', { keepScroll: true });
   if ((S.refs.length || S.proj) && !S.demo) { if (S.proj) status('#st-proj', 'Restored your last session.'); if (S.refs.length) status('#st-ref', 'Restored your last session. Audio isn’t stored, so to change a tempo add the file again.'); }
